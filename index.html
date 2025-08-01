@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FarmStay Hyderabad - Book Premium Farmhouses</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #2c5530, #4a7c59);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.7rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: #ff6b6b;
+            color: white;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%234a7c59" width="1200" height="600"/><circle fill="%2366b373" cx="300" cy="150" r="80"/><circle fill="%2366b373" cx="900" cy="400" r="60"/><rect fill="%23ff6b6b" x="100" y="200" width="80" height="120" rx="10"/><rect fill="%23ff6b6b" x="1000" y="100" width="100" height="150" rx="10"/></svg>');
+            background-size: cover;
+            background-position: center;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            color: white;
+            text-align: center;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        /* Search Bar */
+        .search-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            margin-top: 3rem;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .search-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr auto;
+            gap: 1rem;
+            align-items: end;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input, .form-group select {
+            padding: 0.8rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #4a7c59;
+        }
+
+        .search-btn {
+            background: #ff6b6b;
+            color: white;
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .search-btn:hover {
+            background: #ff5252;
+        }
+
+        /* Featured Properties */
+        .featured {
+            padding: 5rem 0;
+            background: #f8f9fa;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #2c5530;
+        }
+
+        .properties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .property-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+
+        .property-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .property-image {
+            height: 250px;
+            background: linear-gradient(45deg, #4a7c59, #66b373);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .property-info {
+            padding: 1.5rem;
+        }
+
+        .property-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #2c5530;
+        }
+
+        .property-location {
+            color: #666;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .property-amenities {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .amenity-tag {
+            background: #e8f5e8;
+            color: #2c5530;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+        }
+
+        .property-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #ff6b6b;
+        }
+
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        /* How It Works */
+        .how-it-works {
+            padding: 5rem 0;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .step {
+            text-align: center;
+        }
+
+        .step-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #ff6b6b, #ff8a80);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            color: white;
+            font-size: 2rem;
+        }
+
+        .step h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: #2c5530;
+        }
+
+        /* Footer */
+        footer {
+            background: #2c5530;
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section ul li a {
+            color: white;
+            text-decoration: none;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+
+        .footer-section ul li a:hover {
+            opacity: 1;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #4a7c59;
+            opacity: 0.8;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 2rem;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            position: absolute;
+            right: 15px;
+            top: 10px;
+        }
+
+        .close:hover {
+            color: black;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .search-form {
+                grid-template-columns: 1fr;
+            }
+
+            .search-container {
+                margin-top: 2rem;
+            }
+        }
+
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background: #4caf50;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 5px;
+            z-index: 3000;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">🏡 FarmStay Hyderabad</div>
+                <nav>
+                    <ul class="nav-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#properties">Properties</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </nav>
+                <div class="auth-buttons">
+                    <a href="#" class="btn btn-secondary" onclick="openModal('loginModal')">Login</a>
+                    <a href="#" class="btn btn-primary" onclick="openModal('signupModal')">Sign Up</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Discover Premium Farmhouses in Hyderabad</h1>
+                <p>Book unique farm stays for holidays, events, and memorable experiences</p>
+                
+                <div class="search-container">
+                    <form class="search-form" onsubmit="searchProperties(event)">
+                        <div class="form-group">
+                            <label>Location</label>
+                            <select id="location">
+                                <option>Shamshabad</option>
+                                <option>Gachibowli</option>
+                                <option>Kompally</option>
+                                <option>Medchal</option>
+                                <option>Vikarabad</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Check-in</label>
+                            <input type="date" id="checkin" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Check-out</label>
+                            <input type="date" id="checkout" required>
+                        </div>
+                        <button type="submit" class="search-btn">Search</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Properties -->
+    <section class="featured" id="properties">
+        <div class="container">
+            <h2 class="section-title">Featured Farmhouses</h2>
+            <div class="properties-grid">
+                <div class="property-card" onclick="openPropertyModal('Green Valley Farm')">
+                    <div class="property-image">🌾 Green Valley Farm</div>
+                    <div class="property-info">
+                        <h3 class="property-title">Green Valley Farm</h3>
+                        <div class="property-location">📍 Shamshabad, Hyderabad</div>
+                        <div class="property-amenities">
+                            <span class="amenity-tag">Swimming Pool</span>
+                            <span class="amenity-tag">BBQ Area</span>
+                            <span class="amenity-tag">Parking</span>
+                        </div>
+                        <div class="property-price">
+                            <span class="price">₹8,000/night</span>
+                            <div class="rating">⭐ 4.8 (124)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="property-card" onclick="openPropertyModal('Sunrise Acres')">
+                    <div class="property-image">🌅 Sunrise Acres</div>
+                    <div class="property-info">
+                        <h3 class="property-title">Sunrise Acres</h3>
+                        <div class="property-location">📍 Gachibowli, Hyderabad</div>
+                        <div class="property-amenities">
+                            <span class="amenity-tag">Garden</span>
+                            <span class="amenity-tag">Kitchen</span>
+                            <span class="amenity-tag">WiFi</span>
+                        </div>
+                        <div class="property-price">
+                            <span class="price">₹12,000/night</span>
+                            <div class="rating">⭐ 4.9 (89)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="property-card" onclick="openPropertyModal('Paradise Retreat')">
+                    <div class="property-image">🏖️ Paradise Retreat</div>
+                    <div class="property-info">
+                        <h3 class="property-title">Paradise Retreat</h3>
+                        <div class="property-location">📍 Vikarabad, Hyderabad</div>
+                        <div class="property-amenities">
+                            <span class="amenity-tag">Lake View</span>
+                            <span class="amenity-tag">Bonfire</span>
+                            <span class="amenity-tag">Games</span>
+                        </div>
+                        <div class="property-price">
+                            <span class="price">₹15,000/night</span>
+                            <div class="rating">⭐ 4.7 (156)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="property-card" onclick="openPropertyModal('Serene Gardens')">
+                    <div class="property-image">🌸 Serene Gardens</div>
+                    <div class="property-info">
+                        <h3 class="property-title">Serene Gardens</h3>
+                        <div class="property-location">📍 Kompally, Hyderabad</div>
+                        <div class="property-amenities">
+                            <span class="amenity-tag">Spa</span>
+                            <span class="amenity-tag">Yoga Area</span>
+                            <span class="amenity-tag">AC Rooms</span>
+                        </div>
+                        <div class="property-price">
+                            <span class="price">₹10,000/night</span>
+                            <div class="rating">⭐ 4.6 (203)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works" id="about">
+        <div class="container">
+            <h2 class="section-title">How It Works</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-icon">🔍</div>
+                    <h3>Search & Discover</h3>
+                    <p>Browse through our curated collection of premium farmhouses in and around Hyderabad</p>
+                </div>
+                <div class="step">
+                    <div class="step-icon">📅</div>
+                    <h3>Book Instantly</h3>
+                    <p>Select your dates, choose amenities, and book your perfect farmhouse getaway</p>
+                </div>
+                <div class="step">
+                    <div class="step-icon">🏡</div>
+                    <h3>Enjoy Your Stay</h3>
+                    <p>Relax and create memorable experiences at your chosen farmhouse destination</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>FarmStay Hyderabad</h3>
+                    <p>Your gateway to premium farmhouse experiences in and around Hyderabad. Book unique stays for holidays, events, and special occasions.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#properties">Properties</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>For Hosts</h3>
+                    <ul>
+                        <li><a href="#" onclick="openModal('hostModal')">List Your Property</a></li>
+                        <li><a href="#">Host Dashboard</a></li>
+                        <li><a href="#">Host Guidelines</a></li>
+                        <li><a href="#">Support</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contact Info</h3>
+                    <ul>
+                        <li>📧 info@farmstayhyderabad.com</li>
+                        <li>📞 +91 9876543210</li>
+                        <li>📍 Hyderabad, Telangana</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 FarmStay Hyderabad. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('loginModal')">&times;</span>
+            <h2>Login to FarmStay</h2>
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>Email or Phone</label>
+                    <input type="text" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Login</button>
+            </form>
+            <p style="text-align: center; margin-top: 1rem;">
+                Don't have an account? <a href="#" onclick="closeModal('loginModal'); openModal('signupModal')">Sign up</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div id="signupModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('signupModal')">&times;</span>
+            <h2>Join FarmStay</h2>
+            <form onsubmit="handleSignup(event)">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" required>
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Sign Up</button>
+            </form>
+            <p style="text-align: center; margin-top: 1rem;">
+                Already have an account? <a href="#" onclick="closeModal('signupModal'); openModal('loginModal')">Login</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Host Modal -->
+    <div id="hostModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('hostModal')">&times;</span>
+            <h2>List Your Farmhouse</h2>
+            <form onsubmit="handleHostSignup(event)">
+                <div class="form-group">
+                    <label>Property Name</label>
+                    <input type="text" required>
+                </div>
+                <div class="form-group">
+                    <label>Location</label>
+                    <input type="text" required>
+                </div>
+                <div class="form-group">
+                    <label>Contact Email</label>
+                    <input type="email" required>
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Submit Application</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Property Details Modal -->
+    <div id="propertyModal" class="modal">
+        <div class="modal-content" style="max-width: 700px;">
+            <span class="close" onclick="closeModal('propertyModal')">&times;</span>
+            <div id="propertyDetails"></div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div id="notification" class="notification"></div>
+
+    <script>
+        // Set minimum date to today
+        document.getElementById('checkin').min = new Date().toISOString().split('T')[0];
+        document.getElementById('checkout').min = new Date().toISOString().split('T')[0];
+
+        // Modal functions
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'block';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+            }
+        }
+
+        // Form handlers
+        function handleLogin(event) {
+            event.preventDefault();
+            showNotification('Login successful! Welcome back to FarmStay.');
+            closeModal('loginModal');
+        }
+
+        function handleSignup(event) {
+            event.preventDefault();
+            showNotification('Account created successfully! Please verify your email.');
+            closeModal('signupModal');
+        }
+
+        function handleHostSignup(event) {
+            event.preventDefault();
+            showNotification('Application submitted! We will review and contact you within 48 hours.');
+            closeModal('hostModal');
+        }
+
+        function searchProperties(event) {
+            event.preventDefault();
+            const location = document.getElementById('location').value;
+            const checkin = document.getElementById('checkin').value;
+            const checkout = document.getElementById('checkout').value;
+            
+            showNotification(`Searching for properties in ${location} from ${checkin} to ${checkout}...`);
+            
+            // Scroll to properties section
+            document.getElementById('properties').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function openPropertyModal(propertyName) {
+            const propertyDetails = {
+                'Green Valley Farm': {
+                    name: 'Green Valley Farm',
+                    location: 'Shamshabad, Hyderabad',
+                    price: '₹8,000/night',
+                    rating: '4.8 (124 reviews)',
+                    amenities: ['Swimming Pool', 'BBQ Area', 'Parking', 'Kitchen', 'WiFi', 'Garden'],
+                    description: 'A beautiful farmhouse surrounded by lush greenery, perfect for family getaways and events. Features a large swimming pool, outdoor BBQ area, and spacious gardens.',
+                    rules: ['No smoking inside', 'Pets allowed', 'Check-in after 2 PM', 'Check-out before 11 AM']
+                },
+                'Sunrise Acres': {
+                    name: 'Sunrise Acres',
+                    location: 'Gachibowli, Hyderabad',
+                    price: '₹12,000/night',
+                    rating: '4.9 (89 reviews)',
+                    amenities: ['Garden', 'Kitchen', 'WiFi', 'AC Rooms', 'Parking', 'Games Room'],
+                    description: 'Modern farmhouse with stunning sunrise views, ideal for couples and small groups. Fully equipped kitchen and comfortable AC rooms.',
+                    rules: ['No parties', 'Quiet hours 10 PM - 8 AM', 'Check-in after 3 PM', 'Check-out before 12 PM']
+                },
+                'Paradise Retreat': {
+                    name: 'Paradise Retreat',
+                    location: 'Vikarabad, Hyderabad',
+                    price: '₹15,000/night',
+                    rating: '4.7 (156 reviews)',
+                    amenities: ['Lake View', 'Bonfire', 'Games', 'Fishing', 'Boating', 'Restaurant'],
+                    description: 'Premium lakeside farmhouse offering water activities and stunning natural views. Perfect for large groups and special celebrations.',
+                    rules: ['Life jackets mandatory for water activities', 'Bonfire allowed till 11 PM', 'Check-in after 2 PM']
+                },
+                'Serene Gardens': {
+                    name: 'Serene Gardens',
+                    location: 'Kompally, Hyderabad',
+                    price: '₹10,000/night',
+                    rating: '4.6 (203 reviews)',
+                    amenities: ['Spa', 'Yoga Area', 'AC Rooms', 'Meditation Hall', 'Organic Garden', 'Healthy Meals'],
+                    description: 'Wellness-focused farmhouse with spa services and yoga facilities. Surrounded by organic gardens and peaceful environments.',
+                    rules: ['Wellness activities encouraged', 'Alcohol not permitted', 'Check-in after 2 PM']
+                }
+            };
+
+            const property = propertyDetails[propertyName];
+            if (property) {
+                const detailsHTML = `
+                    <h2>${property.name}</h2>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin: 1rem 0;">
+                        <div>📍 ${property.location}</div>
+                        <div>⭐ ${property.rating}</div>
+                    </div>
+                    <div style="font-size: 1.5rem; color: #ff6b6b; font-weight: bold; margin: 1rem 0;">
+                        ${property.price}
+                    </div>
+                    <p style="margin: 1rem 0; line-height: 1.6;">${property.description}</p>
+                    
+                    <h3>Amenities</h3>
+                    <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0;">
+                        ${property.amenities.map(amenity => `<span class="amenity-tag">${amenity}</span>`).join('')}
+                    </div>
+                    
+                    <h3>House Rules</h3>
+                    <ul style="margin: 1rem 0; padding-left: 1.5rem;">
+                        ${property.rules.map(rule => `<li>${rule}</li>`).join('')}
+                    </ul>
+                    
+                
